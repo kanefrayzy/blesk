@@ -988,5 +988,62 @@
       "title": "Откликнуться на вакансию",
       "text": "Оставьте контакты и пару слов о себе. Свяжемся и пригласим на собеседование."
     }
-  }
+  },
+  "promotions": [
+    {
+      "slug": "uchastnikam-svo",
+      "label": "Постоянное предложение",
+      "title": "Участникам СВО",
+      "percent": 30,
+      "appliesTo": "на услуги химчистки",
+      "condition": "Постоянная скидка для участников специальной военной операции.",
+      "endsOn": null,
+      "photo": "/photo/akcii-svo.jpg",
+      "focus": "center 45%"
+    },
+    {
+      "slug": "socialnaya-skidka",
+      "label": "Постоянное предложение",
+      "title": "Социальная скидка",
+      "percent": 10,
+      "appliesTo": "на услуги химчистки",
+      "condition": "Кому положена скидка, подскажут на приёмке.",
+      "endsOn": null,
+      "photo": "/photo/akcii-socialnaya.jpg",
+      "focus": "center 45%"
+    },
+    {
+      "slug": "den-rozhdeniya",
+      "label": "Праздничное предложение",
+      "title": "С днём рождения",
+      "percent": 20,
+      "appliesTo": "на услуги химчистки",
+      "condition": "Действует три дня до и три дня после дня рождения.",
+      "endsOn": null,
+      "photo": "/photo/akcii-den-rozhdeniya.jpg",
+      "focus": "center 60%"
+    },
+    {
+      "slug": "vse-uslugi",
+      "label": "Специальное предложение",
+      "title": "Скидка на все услуги",
+      "percent": 15,
+      "appliesTo": "на все услуги",
+      "condition": "На любые услуги химчистки до конца года.",
+      "endsOn": "2026-12-31",
+      "photo": "/photo/akcii-vse-uslugi.jpg",
+      "focus": "center 45%"
+    },
+    {
+      "slug": "kurtki",
+      "label": "Выгодно вместе",
+      "title": "Больше курток — больше выгоды",
+      "percent": 20,
+      "appliesTo": "на чистку курток",
+      "condition": "При сдаче от трёх курток.",
+      "endsOn": "2026-12-31",
+      "photo": "/photo/akcii-kurtki.jpg",
+      "focus": "center 45%"
+    }
+  ]
 }

@@ -5,6 +5,7 @@ import { MobileNav } from '@/components/navigation/MobileNav'
 import { Hero } from '@/components/hero/Hero'
 import { Stats } from '@/components/sections/Stats'
 import { Services } from '@/components/sections/Services'
+import { Promotions } from '@/components/sections/Promotions'
 import { OnlineOrder } from '@/components/sections/OnlineOrder'
 import { Cabinet } from '@/components/sections/Cabinet'
 import { Production } from '@/components/sections/Production'
@@ -34,6 +35,7 @@ export default async function Page() {
           <Hero />
           <Stats />
           <Services />
+          <Promotions />
           <OnlineOrder />
           <Cabinet />
           <Production />

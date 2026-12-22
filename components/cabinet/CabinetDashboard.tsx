@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { FormEvent, useCallback, useEffect, useMemo, useState } from 'react'
 import {
+  BadgePercent,
   Bell,
   CalendarPlus,
   Camera,
@@ -31,6 +32,8 @@ import { OrderForm } from '@/components/order/OrderForm'
 import { reachGoal } from '@/lib/metrics'
 import { plural } from '@/lib/utils'
 import { HomeScreenGuide } from '@/components/cabinet/HomeScreenGuide'
+import type { CmsPromotion } from '@/lib/cmsTypes'
+import { promotionTerm } from '@/lib/promotions'
 
 type PublicStatus = { code: 'in_work' | 'ready' | 'issued' | 'cancelled'; label: string }
 type Detail = { label: string; value: string }
@@ -354,6 +357,7 @@ function ItemCard({ item, orderId, index, onOpenPhoto }: { item: OrderItem; orde
             <div className="min-w-28 md:text-right">
               <p className="label text-slate-soft">Стоимость</p>
               <p className="mt-2 font-display text-lg font-bold text-navy">{money(item.price)}</p>
+              {item.discount > 0 && item.discount < 100 && <p className="mt-1 text-[0.75rem] font-semibold text-teal">со скидкой {item.discount}%</p>}
             </div>
           </div>
 
@@ -373,6 +377,37 @@ function ItemCard({ item, orderId, index, onOpenPhoto }: { item: OrderItem; orde
         </div>
       )}
     </article>
+  )
+}
+
+function CabinetPromotions({ promotions }: { promotions: CmsPromotion[] }) {
+  if (!promotions.length) return null
+  return (
+    <section aria-labelledby="cabinet-promotions" className="rounded-[1.5rem] bg-white p-5 shadow-[0_10px_40px_rgba(14,26,53,.05)] sm:p-7">
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div className="flex items-start gap-3">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-mist text-teal"><BadgePercent className="h-5 w-5" /></span>
+          <div>
+            <h2 id="cabinet-promotions" className="font-display text-[1.125rem] font-bold text-navy">Действующие скидки</h2>
+            <p className="mt-1 max-w-[52ch] text-[0.8125rem] leading-relaxed text-slate">Скажите о скидке приёмщику, когда сдаёте вещи: она появится в заказе, у каждой вещи.</p>
+          </div>
+        </div>
+        <Link href="/akcii" className="text-[0.8125rem] font-semibold text-teal hover:text-teal-hi">Условия акций</Link>
+      </div>
+      <ul className="mt-5 grid gap-2.5 sm:grid-cols-2">
+        {promotions.map((p) => (
+          <li key={p.key}>
+            <Link href={`/akcii#${p.key}`} className="flex h-full items-center justify-between gap-4 rounded-2xl border border-line px-4 py-3.5 transition hover:border-teal/50">
+              <span className="min-w-0">
+                <span className="block font-display text-[0.875rem] leading-snug font-bold text-navy">{p.title}</span>
+                <span className="mt-0.5 block text-[0.6875rem] text-slate-soft">{promotionTerm(p)} · {p.appliesTo}</span>
+              </span>
+              <span className="shrink-0 font-display text-[1.5rem] leading-none font-bold text-teal tabular-nums">{p.percent}%</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </section>
   )
 }
 
@@ -646,7 +681,7 @@ function PhotoModal({ viewer, onChange, onClose }: { viewer: PhotoViewer; onChan
   )
 }
 
-export function CabinetDashboard() {
+export function CabinetDashboard({ promotions }: { promotions: CmsPromotion[] }) {
   const router = useRouter()
   const [data, setData] = useState<Dashboard | null>(null)
   const [view, setView] = useState<View>('orders')
@@ -753,7 +788,7 @@ export function CabinetDashboard() {
 
         <div className="mx-auto max-w-[82rem] px-4 pt-5 pb-[calc(5.5rem+env(safe-area-inset-bottom))] sm:px-7 sm:pt-8 lg:px-10 lg:py-12">
           {error && <div className="mb-6 rounded-xl border border-destructive/20 bg-white px-4 py-3 text-[0.8125rem] text-destructive">{error}</div>}
-          {view === 'orders' && <section><div className="mb-6 flex flex-wrap items-end justify-between gap-4 sm:mb-8"><div><p className="label text-teal">{hello}{greeting ? `, ${greeting}` : ''}</p><h1 className="mt-2 font-display text-[2rem] font-bold tracking-[-.035em] text-navy sm:mt-3 sm:text-5xl">Ваши заказы</h1></div><div className="flex items-center gap-2 rounded-full bg-white px-3 py-2 text-[0.6875rem] text-slate-soft shadow-sm sm:text-[0.75rem]"><Clock3 className="h-3.5 w-3.5 text-teal sm:h-4 sm:w-4" /> Данные из AGBIS</div></div><div className="grid gap-6">{data.offer_notifications && !promptClosed && <NotificationsPrompt orders={data.orders} preferences={data.preferences} onSaved={(preferences) => setData((current) => current && { ...current, preferences })} onClose={closePrompt} />}{data.orders.length ? data.orders.map((order) => <CurrentOrder key={order.id} order={order} onOpenPhoto={setPhotoViewer} />) : <EmptyOrders onBook={() => setBookingOpen(true)} />}</div></section>}
+          {view === 'orders' && <section><div className="mb-6 flex flex-wrap items-end justify-between gap-4 sm:mb-8"><div><p className="label text-teal">{hello}{greeting ? `, ${greeting}` : ''}</p><h1 className="mt-2 font-display text-[2rem] font-bold tracking-[-.035em] text-navy sm:mt-3 sm:text-5xl">Ваши заказы</h1></div><div className="flex items-center gap-2 rounded-full bg-white px-3 py-2 text-[0.6875rem] text-slate-soft shadow-sm sm:text-[0.75rem]"><Clock3 className="h-3.5 w-3.5 text-teal sm:h-4 sm:w-4" /> Данные из AGBIS</div></div><div className="grid gap-6">{data.offer_notifications && !promptClosed && <NotificationsPrompt orders={data.orders} preferences={data.preferences} onSaved={(preferences) => setData((current) => current && { ...current, preferences })} onClose={closePrompt} />}{data.orders.length ? data.orders.map((order) => <CurrentOrder key={order.id} order={order} onOpenPhoto={setPhotoViewer} />) : <EmptyOrders onBook={() => setBookingOpen(true)} />}<CabinetPromotions promotions={promotions} /></div></section>}
           {view === 'history' && <HistoryView active={data.orders} orders={data.history} onBook={() => setBookingOpen(true)} onOpenPhoto={setPhotoViewer} />}
           {view === 'settings' && <SettingsView dashboard={data} onSaved={(preferences) => setData({ ...data, preferences })} onLogout={logout} />}
         </div>

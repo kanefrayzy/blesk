@@ -60,6 +60,19 @@ export type CmsVacancy = {
   requirements: string[]
 }
 
+export type CmsPromotion = {
+  key: string
+  label: string
+  title: string
+  percent: number
+  appliesTo: string
+  condition: string
+  /** Последний день включительно, 2026-12-31; null — постоянная. */
+  endsOn: string | null
+  photo: string
+  focus: string
+}
+
 export type DealerPageContent = Widen<typeof dealerPage>
 
 export type VacanciesPageContent = Widen<typeof vacanciesPage>
@@ -69,6 +82,7 @@ export type SiteContent = {
   heroSlides: CmsHeroSlide[]
   production: CmsProductionSlide[]
   vacancies: CmsVacancy[]
+  promotions: CmsPromotion[]
   dealerPage: DealerPageContent
   vacanciesPage: VacanciesPageContent
 }

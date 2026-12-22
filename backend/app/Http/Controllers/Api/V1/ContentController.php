@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api\V1;
 use App\Http\Controllers\Controller;
 use App\Models\HeroSlide;
 use App\Models\ProductionSlide;
+use App\Models\Promotion;
 use App\Models\Service;
 use App\Models\SitePage;
 use App\Models\Vacancy;
@@ -78,12 +79,26 @@ class ContentController extends Controller
                 'requirements' => array_values($v->requirements ?? []),
             ]);
 
+        $promotions = Promotion::query()->current()->orderBy('sort')->orderBy('id')->get()
+            ->map(fn (Promotion $p): array => [
+                'key' => $p->slug,
+                'label' => $p->label,
+                'title' => $p->title,
+                'percent' => $p->percent,
+                'appliesTo' => $p->applies_to,
+                'condition' => (string) $p->condition,
+                'endsOn' => $p->ends_on?->toDateString(),
+                'photo' => ContentImage::url($p->photo),
+                'focus' => $p->focus,
+            ]);
+
         return response()
             ->json(['data' => [
                 'services' => $services,
                 'heroSlides' => $heroSlides,
                 'production' => $production,
                 'vacancies' => $vacancies,
+                'promotions' => $promotions,
                 'dealerPage' => (object) ContentImage::urlsIn(SitePage::contentOf(SitePage::DEALERS)),
                 'vacanciesPage' => (object) ContentImage::urlsIn(SitePage::contentOf(SitePage::VACANCIES)),
             ]])

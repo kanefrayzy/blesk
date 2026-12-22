@@ -4,6 +4,7 @@ namespace App\Support;
 
 use App\Models\HeroSlide;
 use App\Models\ProductionSlide;
+use App\Models\Promotion;
 use App\Models\Service;
 use App\Models\SiteMedia;
 use App\Models\SitePage;
@@ -26,7 +27,7 @@ class ContentSeeder
 
     public function run(): void
     {
-        $data = json_decode((string) file_get_contents(database_path('seeders/data/content.json')), true);
+        $data = $this->data();
 
         if (! Service::query()->exists()) {
             foreach ($data['services'] as $i => $s) {
@@ -112,6 +113,37 @@ class ContentSeeder
                 SitePage::query()->create(['key' => $key, 'content' => $this->copyAll($data[$source])]);
             }
         }
+
+        $this->seedPromotions();
+    }
+
+    /** Акции появились позже остального контента, поэтому их заводит своя миграция. */
+    public function seedPromotions(): void
+    {
+        if (Promotion::query()->exists()) {
+            return;
+        }
+
+        foreach ($this->data()['promotions'] as $i => $p) {
+            Promotion::query()->create([
+                'slug' => $p['slug'],
+                'sort' => $i + 1,
+                'label' => $p['label'],
+                'title' => $p['title'],
+                'percent' => $p['percent'],
+                'applies_to' => $p['appliesTo'],
+                'condition' => $p['condition'],
+                'ends_on' => $p['endsOn'],
+                'photo' => $this->copy($p['photo']),
+                'focus' => $p['focus'],
+            ]);
+        }
+    }
+
+    /** @return array<string, mixed> */
+    private function data(): array
+    {
+        return json_decode((string) file_get_contents(database_path('seeders/data/content.json')), true);
     }
 
     private function keyOf(string $path, string $prefix): string

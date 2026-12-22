@@ -1,5 +1,6 @@
 import { cache } from 'react'
 import { fallbackContent } from '@/lib/cmsFallback'
+import { currentPromotions } from '@/lib/promotions'
 import type { SiteContent } from '@/lib/cmsTypes'
 
 const API = process.env.BLESK_API_URL ?? 'http://127.0.0.1:8010/api/v1'
@@ -56,12 +57,20 @@ function normalize(raw: Partial<Record<keyof SiteContent, unknown>>): SiteConten
     heroSlides: slides.length ? slides : f.heroSlides,
     production: list(raw.production, f.production, (p) => ({ ...p, photo: photo(p.photo) })),
     vacancies: list(raw.vacancies, f.vacancies, (v) => ({ ...v, photo: photo(v.photo) })),
+    promotions: list(raw.promotions, f.promotions, (p) => ({ ...p, photo: photo(p.photo) })),
     dealerPage: { ...f.dealerPage, ...photosIn((raw.dealerPage ?? {}) as object) },
     vacanciesPage: { ...f.vacanciesPage, ...photosIn((raw.vacanciesPage ?? {}) as object) },
   }
 }
 
-export const getContent = cache(async (): Promise<SiteContent> => {
+/** Акция уходит с сайта на следующий день после последнего, даже если кэш ещё не обновился. */
+function withCurrentPromotions(content: SiteContent): SiteContent {
+  return { ...content, promotions: currentPromotions(content.promotions) }
+}
+
+export const getContent = cache(async (): Promise<SiteContent> => withCurrentPromotions(await loadContent()))
+
+async function loadContent(): Promise<SiteContent> {
   try {
     const res = await fetch(`${API}/content`, {
       headers: { Accept: 'application/json' },
@@ -75,4 +84,4 @@ export const getContent = cache(async (): Promise<SiteContent> => {
   } catch {
     return fallbackContent
   }
-})
+}

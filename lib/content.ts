@@ -38,6 +38,7 @@ export const org = {
  */
 export const nav = [
   { href: '/#uslugi', label: 'Услуги' },
+  { href: '/akcii', label: 'Акции' },
   { href: '/#kak-rabotaet', label: 'Как это работает' },
   { href: '/#proizvodstvo', label: 'О нас' },
   { href: '/#biznes', label: 'Для бизнеса' },
@@ -362,6 +363,7 @@ export const footerLinks = [
     items: [
       { label: 'О нас', href: '/#proizvodstvo' },
       { label: 'Производство', href: '/#proizvodstvo' },
+      { label: 'Акции и скидки', href: '/akcii' },
       { label: 'Новости и статьи', href: '/blog' },
       { label: 'Дилерам', href: '/dileram' },
       { label: 'Вакансии', href: '/vakansii' },

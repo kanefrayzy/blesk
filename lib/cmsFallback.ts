@@ -1,6 +1,7 @@
 import type { SiteContent } from '@/lib/cmsTypes'
 import { heroSlides, production, services } from '@/lib/content'
 import { dealerPage } from '@/lib/dealerPage'
+import { promotions } from '@/lib/promotions'
 import { priceFactors, servicePages } from '@/lib/servicePages'
 import { vacancies, vacanciesPage } from '@/lib/vacanciesPage'
 
@@ -41,6 +42,7 @@ export const fallbackContent: SiteContent = JSON.parse(
     heroSlides: heroSlides.map((s) => ({ ...s, href: '' })),
     production,
     vacancies,
+    promotions,
     dealerPage,
     vacanciesPage,
   }),
