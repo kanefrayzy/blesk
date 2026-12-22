@@ -10,7 +10,7 @@ export const promotions: CmsPromotion[] = [
     appliesTo: 'на услуги химчистки',
     condition: 'Постоянная скидка для участников специальной военной операции.',
     endsOn: null,
-    photo: '/photo/akcii-svo.jpg',
+    photo: '/photo/promo-uchastnikam-svo.jpg',
     focus: 'center 45%',
   },
   {
@@ -21,7 +21,7 @@ export const promotions: CmsPromotion[] = [
     appliesTo: 'на услуги химчистки',
     condition: 'Кому положена скидка, подскажут на приёмке.',
     endsOn: null,
-    photo: '/photo/akcii-socialnaya.jpg',
+    photo: '/photo/promo-socialnaya-skidka.jpg',
     focus: 'center 45%',
   },
   {
@@ -32,8 +32,8 @@ export const promotions: CmsPromotion[] = [
     appliesTo: 'на услуги химчистки',
     condition: 'Действует три дня до и три дня после дня рождения.',
     endsOn: null,
-    photo: '/photo/akcii-den-rozhdeniya.jpg',
-    focus: 'center 60%',
+    photo: '/photo/promo-den-rozhdeniya.jpg',
+    focus: 'center 50%',
   },
   {
     key: 'vse-uslugi',
@@ -43,7 +43,7 @@ export const promotions: CmsPromotion[] = [
     appliesTo: 'на все услуги',
     condition: 'На любые услуги химчистки до конца года.',
     endsOn: '2026-12-31',
-    photo: '/photo/akcii-vse-uslugi.jpg',
+    photo: '/photo/promo-vse-uslugi.jpg',
     focus: 'center 45%',
   },
   {
@@ -54,7 +54,7 @@ export const promotions: CmsPromotion[] = [
     appliesTo: 'на чистку курток',
     condition: 'При сдаче от трёх курток.',
     endsOn: '2026-12-31',
-    photo: '/photo/akcii-kurtki.jpg',
+    photo: '/photo/promo-kurtki.jpg',
     focus: 'center 45%',
   },
 ]
@@ -84,6 +84,13 @@ export function promotionTerm(p: Pick<CmsPromotion, 'endsOn'>): string {
     ...(sameYear ? {} : { year: 'numeric' }),
     timeZone: 'UTC',
   }).replace(' г.', '')}`
+}
+
+/** Сколько дней осталось после сегодняшнего; 0 — сегодня последний. null — постоянная. */
+export function daysLeft(p: Pick<CmsPromotion, 'endsOn'>): number | null {
+  if (!p.endsOn) return null
+  const day = (iso: string) => Date.UTC(+iso.slice(0, 4), +iso.slice(5, 7) - 1, +iso.slice(8, 10))
+  return Math.max(0, Math.round((day(p.endsOn) - day(today())) / 86_400_000))
 }
 
 export function maxPercent(list: CmsPromotion[]): number {
